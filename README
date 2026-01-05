@@ -45,4 +45,15 @@ npm run dev
 
 ---
 
+## Bugs (a corrigir na próxima versão)
+
+* Falta a seating order nos casos de número de jogadores ímpares e 3 rounds de torneio
+* A página de criação de torneio perde os dados se mudar antes de criar (apertar o botão)
+* Não considera WD, DQ e jogadores que entram após round 1
+
+## Melhorias (se der, implemento)
+
+* Puxar os dados dos jogadores direto a partir do VEKN
+* Melhoria visual
+
 Projeto não-oficial, sem afiliação direta com a VEKN.
