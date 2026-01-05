@@ -1,0 +1,275 @@
+/* ===== TEMA GERAL ===== */
+
+:root {
+  --bg-main: #0e0e0e;
+  --bg-panel: #1a1a1a;
+  --text-main: #e0e0e0;
+  --text-muted: #b0b0b0;
+  --accent: #8b0000;
+  --accent-hover: #a30000;
+  --border-color: #2c2c2c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ===== LAYOUT ===== */
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ===== TÍTULOS ===== */
+
+h1, h2, h3 {
+  font-family: 'Georgia', serif;
+  color: #f2f2f2;
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* ===== NAV BAR ===== */
+
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+}
+
+.nav-bar a {
+  padding: 6px 12px;
+  background: #111;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.nav-bar a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+/* ===== PAINÉIS ===== */
+
+.panel {
+  background: var(--bg-panel);
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+/* ===== FORM INLINE ===== */
+
+.form-inline input {
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+/* ===== FORMULÁRIOS ===== */
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+input,
+select {
+  background: #111;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 6px 8px;
+  margin-top: 4px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ===== BOTÕES ===== */
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button.danger {
+  background: #5a0000;
+}
+
+button.danger:hover {
+  background: #750000;
+}
+/* ===== TABELAS ===== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111;
+  font-size: 0.95rem;
+}
+
+.table thead {
+  background: #1f1f1f;
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--border-color);
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.table th {
+  color: #f0f0f0;
+  font-weight: normal;
+  letter-spacing: 0.4px;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #151515;
+}
+
+.table tbody tr:hover {
+  background: #1d1d1d;
+}
+
+/* ===== TABELA DE JOGADORES ===== */
+
+.table-players th:nth-child(1),
+.table-players td:nth-child(1) {
+  width: 50px;
+  text-align: center;
+}
+
+.table-players th:nth-child(2),
+.table-players td:nth-child(2) {
+  width: 200px;
+}
+
+.table-players th:nth-child(3),
+.table-players td:nth-child(3) {
+  width: 200px;
+}
+
+.table-players th:nth-child(4),
+.table-players td:nth-child(4) {
+  width: 180px;
+}
+
+.table-players th:nth-child(5),
+.table-players td:nth-child(5) {
+  width: 90px;
+  text-align: center;
+}
+
+.table-players th:nth-child(6),
+.table-players td:nth-child(6) {
+  width: 60px;
+  text-align: center;
+}
+
+.table-players input[type="checkbox"] {
+  transform: scale(1.1);
+}
+
+/* ===== ROUNDS ===== */
+
+.table-round th:nth-child(2),
+.table-round td:nth-child(2) {
+  width: 80px;
+  text-align: center;
+}
+
+.table-round th:nth-child(3),
+.table-round td:nth-child(3),
+.table-round th:nth-child(4),
+.table-round td:nth-child(4) {
+  width: 70px;
+  text-align: center;
+}
+
+.vp-input {
+  width: 60px;
+  text-align: center;
+}
+
+/* ===== REPORT ===== */
+
+.report-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.table-report th:nth-child(1),
+.table-report td:nth-child(1) {
+  width: 80px;
+}
+
+.table-report th:nth-child(2),
+.table-report td:nth-child(2) {
+  width: 100px;
+}
+
+.table-report th:nth-child(4),
+.table-report td:nth-child(4),
+.table-report th:nth-child(5),
+.table-report td:nth-child(5),
+.table-report th:nth-child(6),
+.table-report td:nth-child(6),
+.table-report th:nth-child(7),
+.table-report td:nth-child(7) {
+  width: 70px;
+}
+
+/* ===== FINAL ===== */
+
+.final-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.final-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.final-actions button {
+  margin-left: 4px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+

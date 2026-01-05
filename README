@@ -1,0 +1,48 @@
+# VTES Archon
+
+Ferramenta web para organização e condução de torneios de **Vampire: The Eternal Struggle (VTES)**, inspirada no fluxo do Archon oficial.
+
+## Funcionalidades
+
+* Cadastro de torneio (dados gerais, juízes, formato)
+* Gerenciamento de jogadores (VEKN, seleção para o torneio)
+* Controle de rodadas preliminares
+* Cálculo automático de VP, GW e TP
+* Classificação geral (Standings)
+* Organização da Final (seleção, ordem da mesa e resultados)
+* Geração de **Report VEKN**
+
+## Uso
+
+1. Acesse a aplicação
+2. Cadastre o torneio
+3. Cadastre e selecione os jogadores
+4. Insira os resultados das rodadas
+5. Confira a classificação e conduza a final
+6. Gere o relatório VEKN
+
+Todos os dados são armazenados **localmente no navegador**.
+
+## Desenvolvimento
+
+Projeto criado com:
+
+* React
+* TypeScript
+* Vite
+
+### Rodar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+## Observações
+
+* Não requer backend
+* Ideal para organizadores de torneios locais
+
+---
+
+Projeto não-oficial, sem afiliação direta com a VEKN.
