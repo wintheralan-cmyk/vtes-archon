@@ -4,24 +4,25 @@ Ferramenta web para organização e condução de torneios de **Vampire: The Ete
 
 ## Funcionalidades
 
-* Cadastro de torneio (dados gerais, juízes, formato)
-* Gerenciamento de jogadores (VEKN, seleção para o torneio)
-* Controle de rodadas preliminares
+* Cadastro de torneio (dados gerais, formato, número de rodadas)
+* Seleção de juízes — Head Judge externo (nome + VEKN) ou 5 juízes entre os jogadores (modo Multi-Judge)
+* Gerenciamento de jogadores com **autocomplete** a partir da base VEKN
+* Controle de rodadas preliminares com validação de VP por mesa
 * Cálculo automático de VP, GW e TP
 * Classificação geral (Standings)
-* Organização da Final (seleção, ordem da mesa e resultados)
-* Geração de **Report VEKN**
+* Organização da Final (seleção de finalistas com desempate manual, ordem da mesa e resultados)
+* Geração de **Report VEKN** em `.xlsx` via template oficial Archon
 
 ## Uso
 
 1. Acesse a aplicação
-2. Cadastre o torneio
-3. Cadastre e selecione os jogadores
-4. Insira os resultados das rodadas
+2. Cadastre o torneio (nome, data, formato, juízes)
+3. Cadastre e selecione os jogadores participantes
+4. Insira os resultados de cada rodada
 5. Confira a classificação e conduza a final
 6. Gere o relatório VEKN
 
-Todos os dados são armazenados **localmente no navegador**.
+Todos os dados são armazenados **localmente no navegador via IndexedDB** (sem expiração, compatível com Safari/iOS).
 
 ## Desenvolvimento
 
@@ -38,22 +39,55 @@ npm install
 npm run dev
 ```
 
+### Publicar no GitHub Pages
+
+```bash
+npm run build
+npm run deploy
+```
+
+### Atualizar lista de jogadores VEKN
+
+1. Baixar o CSV atualizado em vekn.net → Player Registry (requer login)
+2. Rodar: `node convert.mjs jogadores.csv`
+3. Substituir `src/veknList.ts` pelo arquivo gerado
+
+---
+
+## Changelog
+
+### v2.0.0
+**Infraestrutura**
+* Migração de `localStorage` para **IndexedDB** via `idb-keyval` — elimina perda de dados após 7 dias no Safari/iOS
+* Consolidação de storage em arquivo único (`storage.ts`), eliminando 4 arquivos duplicados com chaves inconsistentes
+* Centralização de funções de cálculo em `logic.ts` (`calculateStandings`, `calculateReport`, `getRank`, `loadAllTables`)
+
+**Funcionalidades novas**
+* Autocomplete de jogadores a partir de lista exportada do VEKN (`veknList.ts`)
+* Seleção de juízes diretamente no formulário do torneio:
+  - Modo simples: Head Judge externo com nome e VEKN livres
+  - Modo Multi-Judge: seleção de exatamente 5 juízes entre os jogadores participantes
+* Rascunho automático do formulário de torneio — dados não se perdem ao navegar entre abas antes de criar o torneio
+* Aba Rodada 3 oculta automaticamente quando torneio tem 2 rodadas
+* Aba Final oculta quando torneio não tem final
+* Tabelas de seating completas para 2 rounds (até 120 jogadores) e 3 rounds (até 300 jogadores)
+
+**Correções**
+* Correção de chaves inconsistentes no localStorage que causavam perda de dados ao navegar
+* Correção do caminho do template Archon para funcionar no GitHub Pages (`import.meta.env.BASE_URL`)
+* Validação da soma total de VPs por mesa (não pode ultrapassar o número de jogadores)
+* Persistência completa do estado da Final ao navegar entre abas (candidatos, finalistas, ordem da mesa)
+* Finalistas no Excel agora refletem a seleção de desempate manual, não apenas o ranking automático
+* Dados da final computados corretamente no Report e no export Excel
+
+---
+
 ## Observações
 
 * Não requer backend
 * Ideal para organizadores de torneios locais
+* O template oficial Archon (`thearchon1.5l.xlsx`) deve estar na pasta `public/`
 
 ---
-
-## Bugs (a corrigir na próxima versão)
-
-* Falta a seating order nos casos de número de jogadores ímpares e 3 rounds de torneio
-* A página de criação de torneio perde os dados se mudar antes de criar (apertar o botão)
-* Não considera WD, DQ e jogadores que entram após round 1
-
-## Melhorias (se der, implemento)
-
-* Puxar os dados dos jogadores direto a partir do VEKN
-* Melhoria visual
 
 Projeto não-oficial, sem afiliação direta com a VEKN.
